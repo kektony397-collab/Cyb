@@ -55,6 +55,9 @@ export const translations: Record<Language, TranslationSet> = {
       },
     ],
     paymentNotice: 'Request to make payment after Aadhaar, PAN Card, and PF processes are completed.',
+    contactTitle: 'Contact & Address',
+    address: 'Durga chowk, IOC Rd, Gujarat Housing Board, Chandkheda, Ahmedabad, Gujarat 382424',
+    contactInfo: 'Brijesh Vyas: 7990026995',
     footerCredit: 'Created By Yash K Pathak',
   },
   [Language.Hindi]: {
@@ -110,6 +113,9 @@ export const translations: Record<Language, TranslationSet> = {
       },
     ],
     paymentNotice: 'आधार कार्ड, पैन कार्ड और पीएफ की प्रक्रिया पूरी होने के बाद भुगतान करने का अनुरोध है।',
+    contactTitle: 'संपर्क और पता',
+    address: 'दुर्गा चौक, आईओसी रोड, गुजरात हाउसिंग बोर्ड, चांदखेड़ा, अहमदाबाद, गुजरात 382424',
+    contactInfo: 'बृजेश व्यास: 7990026995',
     footerCredit: 'यश के पाठक द्वारा बनाया गया',
   },
   [Language.Gujarati]: {
@@ -165,6 +171,9 @@ export const translations: Record<Language, TranslationSet> = {
       },
     ],
     paymentNotice: 'આધાર કાર્ડ, પાનકાર્ડ, પીએફ ની પ્રોસેસ પછી, પેમેન્ટ આપી દેવા વિનંતી.',
+    contactTitle: 'સંપર્ક અને સરનામું',
+    address: 'દુર્ગા ચોક, IOC રોડ, ગુજરાત હાઉસિંગ બોર્ડ, ચાંદખેડા, અમદાવાદ, ગુજરાત 382424',
+    contactInfo: 'બ્રિજેશ વ્યાસ: 7990026995',
     footerCredit: 'યશ કે પાઠક દ્વારા નિર્મિત',
   },
 };

@@ -1,5 +1,5 @@
-
 import React from 'react';
+import { motion } from 'framer-motion';
 import { Language, TranslationSet } from '../types';
 
 interface HeaderProps {
@@ -21,8 +21,8 @@ const LanguageButton: React.FC<{
       onClick={() => onClick(lang)}
       className={`px-3 py-1 text-sm rounded-full transition-colors duration-300 ${langFontClass} ${
         isActive
-          ? 'bg-white text-blue-700 font-semibold shadow'
-          : 'bg-white/20 text-white hover:bg-white/40'
+          ? 'bg-[var(--text-header)] text-[var(--icon-color)] font-semibold shadow'
+          : 'bg-white/20 text-[var(--text-header)] hover:bg-white/40'
       }`}
     >
       {label}
@@ -32,9 +32,14 @@ const LanguageButton: React.FC<{
 
 const Header: React.FC<HeaderProps> = ({ currentLanguage, onLanguageChange, T }) => {
   return (
-    <header className="text-white">
+    <motion.header 
+      initial={{ opacity: 0, y: -20 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.5 }}
+      className="text-[var(--text-header)]"
+    >
       <div className="flex justify-between items-center mb-4">
-        <h1 className="text-3xl md:text-4xl font-bold tracking-tight text-shadow" style={{textShadow: '1px 1px 3px rgba(0,0,0,0.2)'}}>{T.title}</h1>
+        <h1 className="text-3xl md:text-4xl font-bold tracking-tight" style={{textShadow: '1px 1px 3px rgba(0,0,0,0.2)'}}>{T.title}</h1>
         <div className="flex space-x-2 bg-black/10 p-1 rounded-full">
           <LanguageButton
             lang={Language.English}
@@ -60,9 +65,9 @@ const Header: React.FC<HeaderProps> = ({ currentLanguage, onLanguageChange, T })
         </div>
       </div>
       <div className="flex justify-center mt-2">
-         <div className="w-24 h-1 bg-yellow-400 rounded-full"></div>
+         <div className="w-24 h-1 bg-[var(--accent)] rounded-full"></div>
       </div>
-    </header>
+    </motion.header>
   );
 };
 

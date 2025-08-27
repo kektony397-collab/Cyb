@@ -1,19 +1,28 @@
-
 import React from 'react';
+import { motion } from 'framer-motion';
 import { TranslationSet } from '../types';
 
 interface ServicesProps {
   T: TranslationSet;
 }
 
+const cardVariants = {
+  hidden: { opacity: 0, y: 20 },
+  visible: { opacity: 1, y: 0 },
+};
+
 const ServiceCard: React.FC<{ title: string; description: string; icon: JSX.Element; }> = ({ title, description, icon }) => (
-  <div className="bg-white rounded-xl shadow-lg p-6 flex flex-col items-center text-center transform hover:scale-105 transition-transform duration-300">
-    <div className="bg-blue-100 text-blue-600 rounded-full p-4 mb-4">
+  <motion.div 
+    variants={cardVariants}
+    className="bg-[var(--card-background)] rounded-xl shadow-lg p-6 flex flex-col items-center text-center transform hover:scale-105 transition-transform duration-300"
+    style={{boxShadow: '0 10px 15px -3px var(--card-shadow), 0 4px 6px -2px var(--card-shadow)'}}
+  >
+    <div className="bg-[var(--icon-bg)] text-[var(--icon-color)] rounded-full p-4 mb-4">
       {icon}
     </div>
-    <h3 className="text-lg font-semibold text-gray-900 mb-2">{title}</h3>
-    <p className="text-sm text-gray-600">{description}</p>
-  </div>
+    <h3 className="text-lg font-semibold text-[var(--text-primary)] mb-2">{title}</h3>
+    <p className="text-sm text-[var(--text-secondary)]">{description}</p>
+  </motion.div>
 );
 
 const Icons: JSX.Element[] = [
@@ -27,8 +36,15 @@ const Icons: JSX.Element[] = [
 
 const Services: React.FC<ServicesProps> = ({ T }) => {
   return (
-    <section id="services" className="py-12">
-      <h2 className="text-3xl font-bold text-center mb-8 text-gray-800">{T.servicesTitle}</h2>
+    <motion.section 
+      id="services" 
+      className="py-12"
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ staggerChildren: 0.1 }}
+    >
+      <h2 className="text-3xl font-bold text-center mb-8 text-[var(--text-primary)]">{T.servicesTitle}</h2>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
         {T.services.map((service, index) => (
           <ServiceCard
@@ -39,7 +55,7 @@ const Services: React.FC<ServicesProps> = ({ T }) => {
           />
         ))}
       </div>
-    </section>
+    </motion.section>
   );
 };
 
